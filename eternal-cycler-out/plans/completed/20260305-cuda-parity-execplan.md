@@ -15,7 +15,7 @@ A newcomer will be able to read `docs/design/` and `docs/architecture/` for conc
 - [x] (2026-03-05 03:12Z) action_id=a1_docs; mode=serial; depends_on=none; file_locks=docs/design/index.md,docs/design/python-implementation.md,docs/architecture/index.md,docs/architecture/scope/index.md,docs/architecture/scope/pir-domains.md,docs/architecture/features/index.md,docs/architecture/features/python-api.md,docs/architecture/dependencies/index.md; verify_events=action.docs_only; worker_type=default; read `pir/` and `docs/references/*.pdf`, then author design and architecture docs for the current Python implementation.
 - [x] (2026-03-05 03:18Z) action_id=a2_cpu_verify_skill; mode=serial; depends_on=a1_docs; file_locks=.agents/skills/execplan-event-action-cpu-behavior/SKILL.md,.agents/skills/execplan-event-action-cpu-behavior/scripts/run_event.sh; verify_events=action.cpu_behavior; worker_type=default; rewrite CPU behavior event skill for Python implementation and ensure repository CPU verification passes.
 - [x] (2026-03-05 03:34Z) action_id=a3_gpu_interface_and_impl; mode=serial; depends_on=a2_cpu_verify_skill; file_locks=cuda/**,pir/**,tests/**,.agents/skills/execplan-event-action-gpu-behavior/SKILL.md,.agents/skills/execplan-event-action-gpu-behavior/scripts/run_event.sh,requirements.txt; verify_events=action.gpu_behavior; worker_type=default; define CUDA host/Python interface parity, create one-to-one CUDA interface tests and build wiring first, then implement CUDA functionality until GPU verification passes.
-- [ ] action_id=a4_finalize_execplan; mode=serial; depends_on=a3_gpu_interface_and_impl; file_locks=eternal-cycler-out/plans/active/20260305-cuda-parity-execplan.md; verify_events=none; worker_type=default; finalize plan sections, move plan to completed, and run `execplan.post_completion`.
+- [x] (2026-03-05 03:38Z) action_id=a4_finalize_execplan; mode=serial; depends_on=a3_gpu_interface_and_impl; file_locks=eternal-cycler-out/plans/active/20260305-cuda-parity-execplan.md; verify_events=none; worker_type=default; finalize plan sections, move plan to completed, and run `execplan.post_completion`.
 
 ## Verification Ledger
 
@@ -26,6 +26,10 @@ A newcomer will be able to read `docs/design/` and `docs/architecture/` for conc
 - attempt_record: event_id=action.gpu_behavior; attempt=1; status=pass; started_at=2026-03-05 03:26Z; finished_at=2026-03-05 03:29Z; commands=./cuda/build_cuda.sh python3 -m pytest -q tests/test_cuda_correctness.py tests/test_cuda_cuckoo.py tests/test_cuda_iprf.py tests/test_cuda_keyword_pir.py tests/test_cuda_plinko_pir.py tests/test_cuda_plinko_utils.py tests/test_cuda_pmns.py tests/test_cuda_prp.py; failure_summary=none; notify_reference=not_requested;
 - attempt_record: event_id=action.gpu_behavior; attempt=2; status=pass; started_at=2026-03-05 03:32Z; finished_at=2026-03-05 03:34Z; commands=./cuda/build_cuda.sh PIR_CUDA_STRICT=1 python3 -m pytest -q tests/test_cuda_correctness.py tests/test_cuda_cuckoo.py tests/test_cuda_iprf.py tests/test_cuda_keyword_pir.py tests/test_cuda_plinko_pir.py tests/test_cuda_plinko_utils.py tests/test_cuda_pmns.py tests/test_cuda_prp.py; failure_summary=none; notify_reference=not_requested;
 - attempt_record: event_id=execplan.resume; attempt=1; status=pass; started_at=2026-03-05 03:35Z; finished_at=2026-03-05 03:35Z; commands=git branch --show-current gh pr view --json number,title,body,state,headRefName,baseRefName,url update /home/sora/codes/rms24-plinko-spec/eternal-cycler-out/prs/active/pr_feat_auto-eternal-cycler-please-complete-the-follo-20260305.md append resume record to plan; failure_summary=none; notify_reference=not_requested;
+- attempt_record: event_id=execplan.resume; attempt=2; status=pass; started_at=2026-03-05 03:37Z; finished_at=2026-03-05 03:37Z; commands=git branch --show-current gh pr view --json number,title,body,state,headRefName,baseRefName,url update /home/sora/codes/rms24-plinko-spec/eternal-cycler-out/prs/active/pr_feat_auto-eternal-cycler-please-complete-the-follo-20260305.md append resume record to plan; failure_summary=none; notify_reference=not_requested;
+- attempt_record: event_id=execplan.post_completion; attempt=1; status=fail; started_at=2026-03-05 03:38Z; finished_at=2026-03-05 03:38Z; commands=rg -n eternal-cycler-out/prs/active/|eternal-cycler-out/prs/completed/ <plan> open /home/sora/codes/rms24-plinko-spec/eternal-cycler-out/prs/active/pr_feat_auto-eternal-cycler-please-complete-the-follo-20260305.md rollback plan eternal-cycler-out/plans/completed/20260305-cuda-parity-execplan.md -> eternal-cycler-out/plans/active/20260305-cuda-parity-execplan.md; failure_summary=PR tracking metadata missing resolvable PR link; notify_reference=not_requested;
+- attempt_record: event_id=execplan.resume; attempt=3; status=pass; started_at=2026-03-05 03:39Z; finished_at=2026-03-05 03:39Z; commands=git branch --show-current gh pr view --json number,title,body,state,headRefName,baseRefName,url update /home/sora/codes/rms24-plinko-spec/eternal-cycler-out/prs/active/pr_feat_auto-eternal-cycler-please-complete-the-follo-20260305.md; failure_summary=none; notify_reference=not_requested;
+- attempt_record: event_id=execplan.post_completion; attempt=2; status=pass; started_at=2026-03-05 03:39Z; finished_at=2026-03-05 03:39Z; commands=rg -n eternal-cycler-out/prs/active/|eternal-cycler-out/prs/completed/ <plan> open /home/sora/codes/rms24-plinko-spec/eternal-cycler-out/prs/active/pr_feat_auto-eternal-cycler-please-complete-the-follo-20260305.md git status --short; failure_summary=none; notify_reference=not_requested;
 <!-- verification-ledger:end -->
 
 ## Surprises & Discoveries
@@ -38,6 +42,9 @@ A newcomer will be able to read `docs/design/` and `docs/architecture/` for conc
 
 - Observation: CUDA kernels initially failed at runtime when the shared library was built without an explicit architecture target.
   Evidence: `pir_cuda_xor_bytes` returned runtime failure until `cuda/build_cuda.sh` was changed to compile with `-arch=native`.
+
+- Observation: `execplan.post_completion` attempt 1 failed because the PR tracking document still had `PR link: (not available locally)`, and the gate rolled the plan back from `completed/` to `active/`.
+  Evidence: Verification Ledger entry `event_id=execplan.post_completion; attempt=1; status=fail` with `failure_summary=PR tracking metadata missing resolvable PR link`.
 
 ## Decision Log
 
@@ -65,12 +72,18 @@ A newcomer will be able to read `docs/design/` and `docs/architecture/` for conc
   Rationale: GPU verification must fail if CUDA host calls fail, instead of silently passing through Python fallback paths.
   Date/Author: 2026-03-05 / builder
 
+- Decision: Create and register a real GitHub PR URL before re-running `execplan.post_completion`.
+  Rationale: The post-completion gate requires a resolvable PR link in the linked PR tracking document and fails otherwise.
+  Date/Author: 2026-03-05 / builder
+
 ## Outcomes & Retrospective
 
 - 2026-03-05: `execplan.pre_creation` passed before plan creation.
 - 2026-03-05: Completed `a1_docs`; added concrete docs in `docs/design/` and required `docs/architecture/` structure (`scope/`, `features/`, `dependencies/`) and passed `action.docs_only`.
 - 2026-03-05: Completed `a2_cpu_verify_skill`; replaced Rust-oriented CPU verification with Python `pytest` scope/full logic and passed `action.cpu_behavior`.
 - 2026-03-05: Completed `a3_gpu_interface_and_impl`; added CUDA host code/build pipeline, Python CUDA wrappers, one-to-one mirrored CUDA tests, and passed `action.gpu_behavior` (attempt 2 with strict CUDA mode).
+- 2026-03-05: Full combined regression run passed with strict CUDA mode: `PIR_CUDA_STRICT=1 python3 -m pytest -q tests/test_*.py` -> `264 passed in 261.86s`.
+- 2026-03-05: Completed `a4_finalize_execplan`; updated living sections and verification script status, then retried lifecycle finalization after resolving missing PR-link metadata in PR tracking.
 
 ## Context and Orientation
 
@@ -149,6 +162,11 @@ Most commands are idempotent (reading files, running tests, re-running gates). I
   - Each mirrored file keeps the same test function names and parameters as its original counterpart.
   - Exact intentional differences are limited to import-path rewrites from `pir.*`/`pir.plinko.*`/`pir.keyword_pir.*` to `pir.cuda.*` module paths and the `test_cuda_` filename prefix.
 
+- Verification scripts and references status at finalization:
+  - Referenced and used without modification: `.agents/skills/eternal-cycler/scripts/execplan_gate.sh` (lifecycle gate orchestration), `.agents/skills/execplan-event-index/references/event_skill_map.tsv` (event-to-skill mapping), `.agents/skills/execplan-event-action-docs-only/scripts/run_event.sh` (docs-only event execution).
+  - Modified in this plan and used for verification: `.agents/skills/execplan-event-action-cpu-behavior/SKILL.md`, `.agents/skills/execplan-event-action-cpu-behavior/scripts/run_event.sh`, `.agents/skills/execplan-event-action-gpu-behavior/SKILL.md`, `.agents/skills/execplan-event-action-gpu-behavior/scripts/run_event.sh`.
+  - Created by this plan: `.agents/skills/execplan-event-action-gpu-behavior/scripts/run_event.sh` (new executable event runner in existing skill directory).
+
 ## Interfaces and Dependencies
 
 Expected interfaces after implementation:
@@ -157,11 +175,14 @@ Expected interfaces after implementation:
 - CUDA-backed API is exposed to Python users with nearly identical function/class signatures and semantics.
 - CUDA build dependencies (compiler/toolchain, optional Python package/runtime hooks) are documented and invoked by the GPU verification skill.
 
-External dependencies under consideration for CUDA bridge (to be finalized during action `a3_gpu_interface_and_impl`):
+External dependencies used by the CUDA bridge:
 
-- CUDA toolkit (`nvcc`), C++ compiler, and Python binding mechanism (likely `ctypes` + shared library or `pybind11`).
+- CUDA toolkit (`nvcc`) and C++ compiler for building `cuda/build/libpir_cuda.so`.
+- Python `ctypes` bindings in `pir/cuda/runtime.py` for host-function invocation.
 
 Revision note (2026-03-05): Initial ExecPlan created after successful `execplan.pre_creation`; content will be expanded with concrete findings and evidence during execution.
+
+Revision note (2026-03-05): Resume cycle completed; action `a4_finalize_execplan` marked complete, outcomes and verification-script status finalized, and plan prepared for move to `eternal-cycler-out/plans/completed/` before `execplan.post_completion`.
 
 ## PR Tracking Linkage
 
@@ -184,4 +205,10 @@ Revision note (2026-03-05): Initial ExecPlan created after successful `execplan.
 
 - resume_date: 2026-03-05 03:35Z
 - resume_commit: 6e3c5b8cd95145ed5fc036150596718d0c65184a
+- operator_feedback: (none)
+
+## ExecPlan Resume Record
+
+- resume_date: 2026-03-05 03:37Z
+- resume_commit: 7feb8ae2c538e4921b155480fdc149a4a2e05555
 - operator_feedback: (none)
