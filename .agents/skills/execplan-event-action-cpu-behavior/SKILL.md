@@ -5,19 +5,20 @@ description: Event skill for action.cpu_behavior verification. Use for CPU/libra
 
 # Event Skill: action.cpu_behavior
 
-Runs CPU-behavior verification with dynamic scope handling:
+Runs Python CPU-behavior verification with dynamic scope handling:
 
-<!-- - run `cargo +nightly fmt --all`,
-- run targeted `cargo test -r --lib -- <filter>` when scope filter is available,
-- run full `cargo test -r --lib` only when completion/foundational conditions apply (or scope is unclear),
-- avoid integration-test execution under `tests/` unless explicitly operator-requested. -->
+- derive impacted test targets from changed `pir/` paths when possible,
+- run targeted `pytest` for scoped changes,
+- run full `pytest tests -q` when scope is unclear or foundational files change,
+- allow environment overrides for explicit target/filter control.
 
-<!-- Dynamic controls:
+Dynamic controls:
 
-- `EXECPLAN_TEST_FILTER=<scope_or_test_filter>`
-- `EXECPLAN_RUN_FULL_LIB_TESTS=0|1|auto`
+- `EXECPLAN_TEST_TARGETS=<space-or-comma-separated pytest paths>`
+- `EXECPLAN_TEST_FILTER=<pytest -k expression>`
+- `EXECPLAN_RUN_FULL_TESTS=0|1|auto`
 - `EXECPLAN_SCOPE_COMPLETE=0|1`
-- `EXECPLAN_FOUNDATIONAL_CHANGE=0|1` -->
+- `EXECPLAN_FOUNDATIONAL_CHANGE=0|1`
 
 ## Script
 
